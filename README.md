@@ -31,7 +31,8 @@ src/nnframework/
 examples/
 ├── transistor_size.py         # Train, predict, and graph reported process-node sizes
 ├── moores_law.py              # Train, predict, and graph processor transistor counts
-└── student_scores.py          # Train, predict, and graph exam scores from study hours
+├── student_scores.py          # Train, predict, and graph exam scores from study hours
+└── aggravated_assault.py      # Forecast reported offenses from the provided CSV
 tests/
 ├── actcalc.py                 # Sanity-checks a forward pass + loss calculation
 ├── train.py
@@ -111,6 +112,20 @@ come from different product families, so the extrapolation is illustrative.
 [`student_scores.py`](./examples/student_scores.py) is a separate regression
 demo that estimates an exam score from study hours. Run it with
 `python examples/student_scores.py`. Its small dataset is illustrative only.
+
+[`aggravated_assault.py`](./examples/aggravated_assault.py) reads the supplied
+monthly aggravated-assault CSV and graphs reported offenses, population
+coverage, and a 12-month forecast after the CSV's last month. It trains only on
+months with at least 85% population coverage and evaluates against a
+chronological 12-month holdout. Run it with:
+
+```bash
+python examples/aggravated_assault.py
+```
+
+The output forecasts reported counts only;
+changing agency coverage can change reported totals, so the forecast is not a
+measure of the true national incidence or a reliable crime forecast.
 
 ## Status
 
