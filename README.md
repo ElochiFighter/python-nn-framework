@@ -4,7 +4,7 @@ A lightweight, educational deep learning framework written in **pure Python** us
 
 ## Features
 
-* **Zero Dependencies:** Runs natively on any basic Python 3 environment.
+* **Dependency-free core:** The framework uses only Python's standard library.
 * **Full Training Loop:** Forward propagation, backpropagation, and gradient-descent weight updates are all implemented — not just inference.
 * **Modern Activations:** Custom implementations of `ReLU`, `LeakyReLU`, `Sigmoid`, `TanH`, `Softmax`, `Swish`, `GELU`, `ELU`, `SELU`, and `Mish`, each paired with a matching derivative for backpropagation.
 * **Swappable Loss Functions:** Mean Squared Error, Mean Absolute Error, and Huber Loss, each with a matching gradient function — set per-network and looked up dynamically, no hardcoding.
@@ -27,14 +27,11 @@ src/nnframework/
     ├── activations.py         # Forward activation functions
     ├── bactivation.py         # Activation derivatives (for backprop)
     ├── losses.py               # Forward loss functions
-    └── blosses.py               # Loss derivatives (for backprop)
-└── examples/
-    └── foodscience/
-        └── database/
-            ├── fooddata.db
-        ├── datainspect.py
-        ├── predict.py
-        ├── train.py 
+    └── blosses.py             # Loss derivatives (for backprop)
+examples/
+├── transistor_size.py         # Train, predict, and graph reported process-node sizes
+├── moores_law.py              # Train, predict, and graph processor transistor counts
+└── student_scores.py          # Train, predict, and graph exam scores from study hours
 tests/
 ├── actcalc.py                 # Sanity-checks a forward pass + loss calculation
 ├── train.py
@@ -86,6 +83,34 @@ prediction = network.train_step(true_outputs=[-1.0, 0.0, 4.0, 1.2], learning_rat
 # Predict on new, unseen input without affecting training state
 result = network.predict([1.0, -2.0, 3.0, 0.5])
 ```
+
+## Transistor-size example
+
+Install the optional plotting dependency and the framework in editable mode:
+
+```bash
+python -m pip install -e ".[examples]"
+python examples/transistor_size.py
+```
+
+The example trains a small neural network on approximate historical reported
+process-node sizes, holds out part of the dataset for evaluation, prints an
+estimate for 2025, and plots training data, held-out data, model predictions,
+and an exponential trend fitted to the historical sizes (a Moore's-law-style
+comparison). Use `--year YEAR` to estimate a different year. The reported
+process-node labels are not direct measurements of transistor gate lengths, and
+estimates beyond the dataset range are extrapolations rather than reliable
+forecasts.
+
+The related [`moores_law.py`](./examples/moores_law.py) example uses approximate
+transistor counts from selected processor generations to train a separate model
+and plot the count trend. Run it with `python examples/moores_law.py`; use
+`--year YEAR` to choose another prediction year. Chip counts are approximate and
+come from different product families, so the extrapolation is illustrative.
+
+[`student_scores.py`](./examples/student_scores.py) is a separate regression
+demo that estimates an exam score from study hours. Run it with
+`python examples/student_scores.py`. Its small dataset is illustrative only.
 
 ## Status
 
